@@ -1,37 +1,60 @@
+# --- Python & System Artifacts ---
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+dist/
+eggs/
+.eggs/
+*.egg-info/
+.installed.cfg
+*.egg
+MANIFEST
+Thumbs.db
+.DS_Store
+
+# --- Virtual Environments ---
 venv/
 .venv/
 env/
-ENV/
-*.py[cod]
-__pycache__/
-*.pyo
-*.pyd
-*.so
+.env
 
-.ipynb_checkpoints/
-
-.DS_Store
-Thumbs.db
-
+# --- IDE Configuration ---
 .idea/
 .vscode/
+*.swp
+*.swo
 
-data/*
-!data/.gitkeep
+# --- Jupyter Notebooks ---
+# Ignore checkpoints, but allow actual notebooks
+.ipynb_checkpoints
+*/.ipynb_checkpoints/*
 
-models/*
-!models/.gitkeep
-*.h5
-*.hdf5
-*.ckpt
-*.pb
-*.tflite
+# --- Docker ---
+.docker/
 
+# --- Project Specific ---
+
+# Ignore raw dataset (large files)
+data/
+
+# Logs
 logs/
 *.log
-*.tmp
 
+# Frontend build artifacts
 frontend/node_modules/
 frontend/build/
 frontend/dist/
-frontend/.env
+frontend/.pnp
+.pnp.js
+frontend/coverage/
+
+# --- Models ---
+# Explicitly allowing .keras files as per requirement (files < 100MB)
+!backend/models/*.keras
+# Ignore other large temporary model checkpoints if any
+*.ckpt
+*.h5

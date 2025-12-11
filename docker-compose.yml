@@ -1,0 +1,42 @@
+version: '3.8'
+
+# Definition of the multi-container application services
+services:
+
+  # --- Backend Service (FastAPI + TensorFlow) ---
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: lung_classifier_backend
+    ports:
+      - "8000:8000" # Map container port 8000 to host port 8000
+
+    # Volume mapping allows for hot-reloading of models without rebuilding the image.
+    # This ties the local 'backend/models' directory to '/app/models' inside the container.
+    volumes:
+      - ./backend/models:/app/models
+
+    # Isolate backend in a custom network bridge
+    networks:
+      - ai-network
+
+    # Environment variables can be injected here if needed (e.g., DEBUG=True)
+    environment:
+      - PYTHONUNBUFFERED=1
+
+  # --- Frontend Service (React) ---
+  # Placeholder for future frontend integration.
+  # frontend:
+  #   build: ./frontend
+  #   ports:
+  #     - "3000:3000"
+  #   depends_on:
+  #     - backend
+  #   networks:
+  #     - ai-network
+
+# Define a custom bridge network to allow inter-container communication
+networks:
+  ai-network:
+    driver: bridge
