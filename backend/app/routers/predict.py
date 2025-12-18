@@ -1,4 +1,5 @@
 from fastapi import APIRouter, UploadFile, File, HTTPException
+
 from app.services.model_service import model_service
 
 router = APIRouter()

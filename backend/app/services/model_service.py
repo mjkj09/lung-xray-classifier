@@ -1,8 +1,10 @@
-import tensorflow as tf
-import numpy as np
-from PIL import Image
 import io
 import os
+
+import numpy as np
+import tensorflow as tf
+from PIL import Image
+
 from app.config import MODELS_DIR, AVAILABLE_MODELS, IMAGE_SIZE, CLASS_NAMES
 
 
@@ -15,13 +17,6 @@ class ModelService:
     def __init__(self):
         self.models = {}
         self.active_model_name = "vgg"
-
-        # Attempt to preload the default model during initialization
-        # to reduce latency for the first request.
-        try:
-            self._load_model(self.active_model_name)
-        except Exception as e:
-            print(f"[WARNING] Default model could not be loaded on startup: {e}")
 
     def _load_model(self, model_name: str):
         """

@@ -1,5 +1,6 @@
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
+
 from app.routers import predict
 
 # Initialize FastAPI application with metadata
@@ -21,6 +22,7 @@ app.add_middleware(
 
 # Register API routers
 app.include_router(predict.router, prefix="/api", tags=["Prediction"])
+
 
 @app.get("/health")
 def health_check():
