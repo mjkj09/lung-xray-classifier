@@ -5,13 +5,13 @@ router = APIRouter()
 
 
 @router.post("/predict")
-async def predict_xray(file: UploadFile = File(...), model: str = "vgg19"):
+async def predict_xray(file: UploadFile = File(...), model: str = "vgg"):
     """
     API Endpoint for classifying X-Ray images.
 
     Args:
         file (UploadFile): The image file (JPEG/PNG).
-        model (str): The architecture to use (default: vgg19).
+        model (str): The architecture to use (default: vgg).
 
     Returns:
         JSON object containing classification results and confidence scores.

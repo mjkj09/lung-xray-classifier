@@ -14,7 +14,7 @@ class ModelService:
 
     def __init__(self):
         self.models = {}
-        self.active_model_name = "vgg19"
+        self.active_model_name = "vgg"
 
         # Attempt to preload the default model during initialization
         # to reduce latency for the first request.
@@ -49,7 +49,7 @@ class ModelService:
             print(f"[ERROR] Failed to load model: {e}")
             raise e
 
-    def predict(self, image_bytes: bytes, model_name: str = "vgg19") -> dict:
+    def predict(self, image_bytes: bytes, model_name: str = "vgg") -> dict:
         """
         Preprocesses the input image bytes and runs inference using the specified model.
         Returns a dictionary containing the predicted class, confidence score,
