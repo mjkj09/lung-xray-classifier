@@ -1,11 +1,12 @@
 services:
   backend:
     build: ./backend
+    command: uvicorn app.main:app --host 0.0.0.0 --port 8000 --reload
     ports:
       - "8000:8000"
     volumes:
       # Map the local models directory to the container
-      - ./backend/models:/app/models
+      - ./backend:/app
     environment:
       # Suppress TensorFlow INFO and WARNING logs (2 = ERROR only)
       - TF_CPP_MIN_LOG_LEVEL=2
