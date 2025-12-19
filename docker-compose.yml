@@ -1,14 +1,25 @@
 services:
   backend:
     build: ./backend
+    # Start Uvicorn with hot-reload enabled for development
     command: uvicorn app.main:app --host 0.0.0.0 --port 8000 --reload
     ports:
       - "8000:8000"
     volumes:
-      # Map the local models directory to the container
+      # Map local backend directory to container for real-time code updates
       - ./backend:/app
     environment:
-      # Suppress TensorFlow INFO and WARNING logs (2 = ERROR only)
+      # Suppress TensorFlow INFO/WARNING logs, only show ERRORs
       - TF_CPP_MIN_LOG_LEVEL=2
-      # Disable Python output buffering
+      # Ensure Python logs are output immediately to the terminal
       - PYTHONUNBUFFERED=1
+
+  frontend:
+    build: ./frontend
+    ports:
+      - "5173:5173"
+    volumes:
+      # Map local frontend directory for hot reloading
+      - ./frontend:/app
+      # Prevent the container's node_modules from being overwritten by the host
+      - /app/node_modules
