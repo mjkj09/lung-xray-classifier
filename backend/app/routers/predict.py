@@ -33,7 +33,7 @@ async def predict_xray(file: UploadFile = File(...), model: str = "vgg"):
 
     # Perform prediction via ModelService
     try:
-        result = model_service.predict(image_bytes, model_name=model)
+        result = model_service.infer(image_bytes, model_name=model)
         return result
     except ValueError as ve:
         # Handle invalid model name requests

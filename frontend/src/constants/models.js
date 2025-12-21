@@ -20,6 +20,11 @@ export const MODELS = [
     name: 'DenseNet121',
     f1Score: 0.91274,
     icon: 'Target'
+  },
+  {
+    id: 'ensemble',
+    name: 'Ensemble • 3 Models • Slow',
+    icon: 'Layers'
   }
 ];
 

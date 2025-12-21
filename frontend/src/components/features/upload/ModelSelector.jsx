@@ -1,4 +1,4 @@
-import { Sparkles, Activity, Target, Zap } from 'lucide-react';
+import { Sparkles, Activity, Target, Zap, Layers } from 'lucide-react';
 import { motion } from 'motion/react';
 import { MODELS } from '../../../constants/models';
 import { formatConfidence } from '../../../utils/helpers';
@@ -6,7 +6,8 @@ import { formatConfidence } from '../../../utils/helpers';
 const iconMap = {
   Activity,
   Target,
-  Zap
+  Zap,
+  Layers
 };
 
 /**
@@ -78,12 +79,12 @@ export const ModelSelector = ({ model, setModel, disabled }) => {
                   <div className={`text-xs font-medium transition-colors duration-200 uppercase tracking-wide ${
                     isSelected ? 'text-blue-600' : 'text-slate-400'
                   }`}>
-                    F1 Score
+                    {m.f1Score ? 'F1 Score' : ''}
                   </div>
                   <div className={`text-lg font-bold font-mono transition-colors duration-200 ${
                     isSelected ? 'text-blue-900' : 'text-slate-700'
                   }`}>
-                    {formatConfidence(m.f1Score)}
+                    {m.f1Score ? formatConfidence(m.f1Score) : ''}
                   </div>
                 </div>
               </div>
