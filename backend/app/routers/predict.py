@@ -1,5 +1,4 @@
 from fastapi import APIRouter, UploadFile, File, HTTPException
-
 from app.services.model_service import model_service
 
 router = APIRouter()
@@ -8,37 +7,50 @@ router = APIRouter()
 @router.post("/predict")
 async def predict_xray(file: UploadFile = File(...), model: str = "vgg"):
     """
-    API Endpoint for classifying X-Ray images.
+    Endpoint for Chest X-Ray image classification.
+
+    Accepts an image file and a model architecture key.
+    Delegates processing to the ModelService singleton.
 
     Args:
-        file (UploadFile): The image file (JPEG/PNG).
-        model (str): The architecture to use (default: vgg).
+        file (UploadFile): Multipart encoded image file (JPEG/PNG).
+        model (str): Architecture identifier (e.g., 'vgg', 'densenet', 'ensemble').
+                     Defaults to 'vgg'.
 
     Returns:
-        JSON object containing classification results and confidence scores.
+        dict: JSON response containing class prediction, confidence score,
+              and optional explainability heatmap (Base64).
     """
 
-    # Validate file type
+    # 1. Validation: Enforce strict file type checking
     if file.content_type not in ["image/jpeg", "image/png"]:
         raise HTTPException(
             status_code=400,
-            detail="Invalid file format. Only JPEG and PNG images are supported."
+            detail="Unsupported media type. Only JPEG and PNG formats are accepted."
         )
 
-    # Read file content
+    # 2. I/O Operation: Read file stream into memory
     try:
         image_bytes = await file.read()
-    except Exception as e:
-        raise HTTPException(status_code=500, detail="Failed to read the uploaded file.")
+    except Exception:
+        raise HTTPException(
+            status_code=500,
+            detail="Stream read failure. Unable to process the uploaded file."
+        )
 
-    # Perform prediction via ModelService
+    # 3. Inference Execution
     try:
-        result = model_service.infer(image_bytes, model_name=model)
+        result = model_service.infer(image_bytes, architecture=model)
         return result
+
     except ValueError as ve:
-        # Handle invalid model name requests
+        # Handle configuration errors (e.g., requesting a non-existent model)
         raise HTTPException(status_code=400, detail=str(ve))
+
     except Exception as e:
-        # Handle internal inference errors
-        print(f"[ERROR] Inference failed: {e}")
-        raise HTTPException(status_code=500, detail="Internal server error during image processing.")
+        # Catch-all for internal inference pipeline failures
+        print(f"[ERROR] Inference pipeline failure: {e}")
+        raise HTTPException(
+            status_code=500,
+            detail="Internal processing error during neural network inference."
+        )
