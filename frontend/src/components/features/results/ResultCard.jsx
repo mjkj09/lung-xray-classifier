@@ -20,7 +20,7 @@ export const ResultCard = ({ loading, result }) => {
         animate={{ opacity: 1, scale: 1 }}
         exit={{ opacity: 0, scale: 0.95 }}
         transition={{ duration: 0.3 }}
-        className="bg-gradient-to-br from-white to-blue-50 rounded-3xl shadow-xl p-12 flex flex-col items-center justify-center min-h-[600px] border border-blue-100"
+        className="bg-gradient-to-br from-white to-blue-50 rounded-3xl shadow-xl p-12 flex flex-col items-center justify-center min-h-[600px] border border-slate-200"
       >
         <div className="relative">
           {/* Spinning loader */}
@@ -89,7 +89,7 @@ export const ResultCard = ({ loading, result }) => {
         animate={{ opacity: 1, y: 0 }}
         exit={{ opacity: 0, y: -20 }}
         transition={{ duration: 0.4 }}
-        className="bg-white rounded-3xl shadow-lg p-12 flex flex-col items-center justify-center min-h-[600px] border border-slate-200"
+        className="bg-white rounded-3xl shadow-xl p-12 flex flex-col items-center justify-center min-h-[600px] border border-slate-200"
       >
         <motion.div
           animate={{
@@ -139,7 +139,7 @@ export const ResultCard = ({ loading, result }) => {
           duration: 0.5,
           ease: [0.4, 0, 0.2, 1]
         }}
-        className="bg-white rounded-3xl shadow-xl overflow-hidden border border-slate-100"
+        className="bg-white rounded-3xl shadow-xl overflow-hidden border border-slate-200"
       >
         <ResultHeader result={result} />
         <PredictionDetails result={result} />
