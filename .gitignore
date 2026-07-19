@@ -58,3 +58,4 @@ frontend/coverage/
 # Ignore other large temporary model checkpoints if any
 *.ckpt
 *.h5
+notebooks_empty/
