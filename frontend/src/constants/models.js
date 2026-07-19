@@ -5,7 +5,7 @@
 export const MODELS = [
     {
         id: 'vgg',
-        name: 'VGG19',
+        name: 'VGG-19',
         f1Score: 0.95214,
         icon: 'Activity'
     },
@@ -17,7 +17,7 @@ export const MODELS = [
     },
     {
         id: 'densenet',
-        name: 'DenseNet121',
+        name: 'DenseNet-121',
         f1Score: 0.91274,
         icon: 'Target'
     },
