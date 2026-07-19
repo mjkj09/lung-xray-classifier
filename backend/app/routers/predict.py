@@ -3,6 +3,7 @@ from app.services.model_service import model_service
 
 router = APIRouter()
 
+MAX_FILE_SIZE = 10 * 1024 * 1024
 
 @router.post("/predict")
 async def predict_xray(file: UploadFile = File(...), model: str = "vgg"):
@@ -38,7 +39,14 @@ async def predict_xray(file: UploadFile = File(...), model: str = "vgg"):
             detail="Stream read failure. Unable to process the uploaded file."
         )
 
-    # 3. Inference Execution
+    # 3. Validation: Ensure the file size does not exceed 10MB
+    if len(image_bytes) > MAX_FILE_SIZE:
+        raise HTTPException(
+            status_code=413, # 413 Payload Too Large
+            detail="File too large. File size exceeds maximum 10MB limit."
+        )
+
+    # 4. Inference Execution
     try:
         result = model_service.infer(image_bytes, architecture=model)
         return result
