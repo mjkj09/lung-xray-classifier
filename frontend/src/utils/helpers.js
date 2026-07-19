@@ -33,7 +33,7 @@ export const formatPercentage = (value) => {
  * @throws Error if validation fails
  */
 export const validateImageFile = (file) => {
-  const validTypes = ['image/jpeg', 'image/png', 'image/jpg'];
+  const validTypes = ['image/jpeg', 'image/png'];
   const maxSize = 10 * 1024 * 1024; // 10MB
 
   if (!validTypes.includes(file.type)) {
